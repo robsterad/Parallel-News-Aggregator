@@ -1,0 +1,14 @@
+
+
+    Deoarece stocarea tuturor articolelor in memorie este ineficient si nescalabil, am ales sa
+rezolv problema "din citire", stocand in structuri de date de tip Concurrent cat de putine informatii
+cu putinta despre articole. Intrucat la intalnirea unui duplicat trebuie eliminat si cel initial,
+nu am gasit alta solutie decat sa iterez de 2 ori prin fisiere, odata marcand in 2 dictionare "concurrent" de
+uuid si titlu numarul aparitiei fiecareia, iar la a doua iteratie facand procesarea propriu-zisa,
+ignorand articolele care au numarul de aparitii al uuid-ului/ titlului mai mare decat 1.
+    Pentru stocarea articolelor finale am ales ConcurrentSkipListSet, care stocheaza doar uuid-ul si
+data publicarii, initializat cu un comparator descrescator dupa data si crescator dupa uuid,
+astfel incat sortarea sa fie facuta la inserare.
+    Pentru englishLinkingWords am ales un HashSet datorita cautarii in O(1) si deoarece
+thread-urile doar vor citi din el, deci nu am nevoie de o structura "concurrent"
+care vine cu overhead.
